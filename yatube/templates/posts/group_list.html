@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Записи сообщества {{ group.title }}{% endblock %}
+
+{% block header_title %}
+    {{ group.title }}
+    <br>
+    <small class="text-muted">{{ group.description }}</small>
+{% endblock %}
+
+{% block content %}
+  {% for post in posts %}
+    <article>
+      <ul>
+        <li>Автор: {{ post.author.get_full_name }}</li>
+        <li>Дата публикации: {{ post.pub_date|date:"d E Y" }}</li>
+      </ul>
+      <p>{{ post.text }}</p>
+    </article>
+    {% if not forloop.last %}<hr>{% endif %}
+  {% empty %}
+    <p>В этой группе пока нет ни одной записи.</p>
+  {% endfor %}
+{% endblock %}
